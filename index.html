@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08051a">
+  <title>Push! — Task Arcade</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="upgrade.css">
+  <link rel="stylesheet" href="store.css">
+  <link rel="stylesheet" href="claw.css">
+  <link rel="stylesheet" href="claw-help.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Push Task Arcade home"><span class="brand-mark">PUSH!</span><span class="brand-sub">TASK ARCADE</span></a>
+    <div class="header-actions">
+      <div class="streak"><span>🔥</span><b id="streakCount">0</b> DAY STREAK</div>
+      <button class="music-btn" id="soundToggle" aria-label="Toggle music"><span>♫</span> MUSIC</button>
+      <button class="store-btn" id="storeToggle" aria-label="Open hat shop"><span>🎩</span> HAT SHOP</button>
+      <button class="tasks-btn" id="taskToggle" aria-label="Open mission list"><span>☷</span> MY MISSIONS <b id="taskBadge">0</b></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="pageTitle">
+      <p class="eyebrow"><span></span> YOUR NEXT MISSION <span></span></p>
+      <h1 id="pageTitle">PUSH YOUR<br><em>PROGRESS</em></h1>
+      <p class="tagline">Complete the mission. Drop the coin. Watch your wins pile up.</p>
+    </section>
+
+    <section class="game-layout">
+      <div class="mission-card panel-corners">
+        <div class="mission-topline"><span>MISSION <b id="missionNumber">01</b></span><span class="status-dot">● ACTIVE</span></div>
+        <div class="mission-main">
+          <div class="mission-icon" id="missionIcon">✓</div>
+          <div><p>TODAY'S CHALLENGE</p><h2 id="activeTask">Add your first mission</h2></div>
+        </div>
+        <div class="progress-row"><div class="progress-track"><i id="progressFill"></i></div><b id="progressText">0%</b></div>
+        <div class="mission-actions">
+          <button class="secondary-btn" id="shuffleTask">↻ RANDOMIZE</button>
+          <button class="primary-btn" id="completeTask">MISSION COMPLETE <span>→</span></button>
+        </div>
+      </div>
+
+      <div class="machine-wrap">
+        <div class="machine-glow"></div>
+        <div class="arcade-switch" role="tablist" aria-label="Choose arcade game"><button class="active" id="coinGameTab" role="tab" aria-selected="true">● COIN PUSHER</button><button id="clawGameTab" role="tab" aria-selected="false">🥚 CLAW MACHINE <b id="clawBadge">0</b></button></div>
+        <div class="cabinet-panel active" id="coinMachine" role="tabpanel">
+        <div class="machine">
+          <div class="marquee"><span>★</span><div><b>COIN</b><strong>PUSHER</strong><small>DELUXE</small></div><span>★</span></div>
+          <div class="machine-window">
+            <i class="cabinet-screw screw-a"></i><i class="cabinet-screw screw-b"></i>
+            <div class="window-shine"></div>
+            <div class="back-sign">JACKPOT<br><b id="jackpot">250</b></div>
+            <div class="pusher" id="pusher"><span></span></div>
+            <div class="tray-lines" aria-hidden="true"></div>
+            <div class="coin-field" id="coinField" aria-hidden="true"></div>
+            <div class="front-lip"><span>PRIZE EDGE</span><b>▼ ▼ ▼</b></div>
+            <div class="prize-chute">WIN TRAY</div>
+          </div>
+          <div class="control-deck">
+            <i class="cabinet-screw deck-screw-a"></i><i class="cabinet-screw deck-screw-b"></i>
+            <div class="coin-slot"><span></span><small>COIN SLOT</small></div>
+            <button class="drop-btn" id="dropCoin" disabled><span>DROP</span><b>COIN</b></button>
+            <div class="counter"><span>COINS WON</span><b id="winCount">000</b></div>
+          </div>
+          <div class="machine-base"><span>★</span> ONE TASK · ONE COIN · ONE STEP CLOSER <span>★</span></div>
+        </div>
+        <p class="machine-hint" id="machineHint">Complete your mission to earn a coin</p>
+        </div>
+
+        <div class="cabinet-panel" id="clawMachine" role="tabpanel" hidden>
+          <div class="machine claw-cabinet">
+            <div class="marquee claw-marquee"><span>★</span><div><b>LUCKY</b><strong>CLAW</strong><small>EGG CATCHER</small></div><span>★</span></div>
+            <div class="machine-window claw-window">
+              <i class="cabinet-screw screw-a"></i><i class="cabinet-screw screw-b"></i>
+              <div class="claw-rail"></div>
+              <div class="claw-assembly" id="clawAssembly"><i class="claw-cable"></i><div class="claw-head">●</div><div class="claw-arms"><i></i><i></i></div></div>
+              <div class="egg-bin" id="eggBin" aria-hidden="true"></div>
+              <div class="egg-chute">PRIZE CHUTE</div>
+              <b class="claw-status" id="clawStatus">PRESS START</b>
+              <div class="window-shine"></div>
+            </div>
+            <div class="control-deck claw-controls">
+              <div class="joystick" aria-hidden="true"><i></i><span></span><small>MOVE</small></div>
+              <button class="drop-btn claw-btn" id="playClaw" disabled><span>START</span><b>CLAW</b></button>
+              <div class="counter"><span>PLAYS</span><b id="clawPlayCount">000</b></div>
+            </div>
+            <div class="machine-base"><span>★</span> GRAB AN EGG · WIN 1–5 COINS <span>★</span></div>
+            <div class="claw-instructions"><p>HOW TO PLAY</p><div><kbd>←</kbd><kbd>→</kbd><span>MOVE<br>THE CLAW</span></div><div><kbd>↓</kbd><span>GRAB<br>AN EGG</span></div><div><kbd>↓</kbd><span>DROP IN<br>THE CHUTE</span></div></div>
+          </div>
+          <p class="machine-hint" id="clawHint">Complete a mission to earn a claw play</p>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="stats-card panel-corners">
+          <p class="mini-title">PLAYER STATS</p>
+          <div class="stats-grid"><div><b id="totalWins">0</b><span>MISSIONS</span></div><div><b id="coinBalance">0</b><span>COINS WON</span></div></div>
+          <div class="level-row"><span>LVL <b id="level">1</b></span><div><i id="levelFill"></i></div><small id="levelXp">0 / 5</small></div>
+        </div>
+        <div class="how-card">
+          <p class="mini-title">HOW TO PLAY</p>
+          <ol><li><b>1</b><span>Finish your mission</span></li><li><b>2</b><span>Earn a shiny coin</span></li><li><b>3</b><span>Drop it & push your pile</span></li></ol>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="task-drawer" id="taskDrawer" aria-hidden="true">
+    <div class="drawer-head"><div><p>YOUR ARCADE</p><h2>MISSION LIST</h2></div><button id="closeDrawer" aria-label="Close task list">×</button></div>
+    <form id="taskForm"><label for="taskInput">ADD A NEW MISSION</label><div><input id="taskInput" maxlength="70" placeholder="e.g. Walk for 20 minutes" required><button>+</button></div></form>
+    <div class="task-list" id="taskList"></div>
+    <p class="drawer-note">A mission is randomly chosen whenever you return to the arcade.</p>
+  </aside>
+
+  <section class="setup-screen" id="setupScreen" aria-labelledby="setupTitle">
+    <div class="setup-cabinet">
+      <p class="setup-kicker">PLAYER ONE — INSERT YOUR GOALS</p>
+      <h2 id="setupTitle">BUILD YOUR<br><em>MISSION LIST</em></h2>
+      <p class="setup-copy">The arcade needs something worth playing for. Add at least one real-world mission before the coin pusher unlocks.</p>
+      <form id="setupForm" class="setup-form">
+        <label for="setupInput">WHAT DO YOU WANT TO GET DONE?</label>
+        <div><input id="setupInput" maxlength="70" placeholder="e.g. Finish my history outline" required><button>ADD</button></div>
+      </form>
+      <div class="setup-list" id="setupList"><p class="empty-list">NO MISSIONS LOADED YET</p></div>
+      <button class="start-btn" id="startArcade" disabled>START THE ARCADE <span>→</span></button>
+      <small>Add a mission to unlock the machine</small>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="store-backdrop" id="storeBackdrop"></div>
+  <section class="hat-store" id="hatStore" aria-hidden="true" aria-labelledby="storeTitle">
+    <div class="store-head"><div><p>PRIZE COUNTER</p><h2 id="storeTitle">HAT SHOP</h2></div><div class="store-wallet"><span>YOUR COINS</span><b>● <i id="storeCoins">0</i></b></div><button id="closeStore" aria-label="Close hat shop">×</button></div>
+    <div class="pack-shop"><div class="hat-pack" aria-hidden="true"><span>?</span><b>MYSTERY<br>HAT</b><i>★</i></div><div class="pack-copy"><p>MYSTERY HAT PACK</p><h3>ONE PACK. ONE HAT.</h3><small>Every pack contains one collectible hat, with a chance to pull a legendary.</small><div class="rarity-odds"><span class="common">COMMON 60%</span><span class="rare">RARE 25%</span><span class="epic">EPIC 12%</span><span class="legendary">LEGENDARY 3%</span></div><button class="buy-pack" id="buyPack">BUY PACK <b>● 5</b></button><em id="packHint">Earn coins from the pusher to buy packs.</em></div></div>
+    <div class="collection-head"><div><p>YOUR COLLECTION</p><h3><span id="uniqueHats">0</span> / <span id="totalHats">12</span> DISCOVERED</h3></div><div class="collection-meter"><i id="collectionFill"></i></div></div>
+    <div class="hat-collection" id="hatCollection"></div>
+  </section>
+  <div class="hat-reveal" id="hatReveal" role="dialog" aria-modal="true" aria-labelledby="hatRevealName"><p id="hatRevealRarity">RARE HAT!</p><div class="hat-rays"><span id="hatRevealIcon">🎩</span></div><h2 id="hatRevealName">TOP HAT</h2><b id="hatRevealStatus">NEW!</b><small>CLICK ANYWHERE TO CONTINUE</small></div>
+  <div class="reward-popup" id="rewardPopup" role="status" aria-live="polite">
+    <p id="rewardLabel">NICE PUSH!</p>
+    <div class="reward-coin">★</div>
+    <strong>+<span id="rewardAmount">1</span></strong>
+    <b>COINS WON</b>
+  </div>
+  <div class="celebration-flash" id="celebrationFlash"></div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
